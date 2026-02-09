@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import ProductCard from "../components/ProductCard";
+import { CartContext } from "../context/CartContext";
+import "./styles.css";
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
+  const { addToCart } = useContext(CartContext);
 
   useEffect(() => {
     fetch("http://localhost:5000/products")
@@ -11,10 +14,18 @@ const ProductList = () => {
   }, []);
 
   return (
-    <div className="grid">
-      {products.map(product => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+    <div className="container">
+      <h1>Jewelry Store</h1>
+
+      <div className="grid">
+        {products.map(product => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            addToCart={addToCart}
+          />
+        ))}
+      </div>
     </div>
   );
 };

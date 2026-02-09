@@ -1,29 +1,20 @@
-import { useState } from "react";
-import { CartProvider } from "./context/CartContext";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProductList from "./pages/ProductList";
 import Cart from "./pages/Cart";
+import Navbar from "./components/Navbar";
+import { CartProvider } from "./context/CartContext";
 
 function App() {
-  const [page, setPage] = useState("products");
-
   return (
     <CartProvider>
-      <div className="container">
+      <BrowserRouter>
+        <Navbar />
 
-        <div className="header">
-          <div className="title">Mini E-Commerce</div>
-          <div className="nav-buttons">
-            <button className="button" onClick={() => setPage("products")}>
-              Products
-            </button>
-            <button className="button" onClick={() => setPage("cart")}>
-              Cart
-            </button>
-          </div>
-        </div>
-
-        {page === "products" ? <ProductList /> : <Cart />}
-      </div>
+        <Routes>
+          <Route path="/" element={<ProductList />} />
+          <Route path="/cart" element={<Cart />} />
+        </Routes>
+      </BrowserRouter>
     </CartProvider>
   );
 }

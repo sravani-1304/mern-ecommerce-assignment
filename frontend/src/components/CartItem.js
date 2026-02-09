@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
 const CartItem = ({ item }) => {
-  const { removeItem, updateQuantity } = useContext(CartContext);
+  const { removeFromCart, updateQuantity } = useContext(CartContext);
 
   return (
     <div className="cart-item">
@@ -24,7 +24,7 @@ const CartItem = ({ item }) => {
         <button
           className="button"
           style={{ marginLeft: "10px", backgroundColor: "red" }}
-          onClick={() => removeItem(item.id)}
+          onClick={() => removeFromCart(item.id)}
         >
           Remove
         </button>
